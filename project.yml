@@ -1,0 +1,63 @@
+name: QuickLookDemo
+options:
+  bundleIdPrefix: com.example
+  deploymentTarget:
+    macOS: "12.0"
+  xcodeVersion: "15.0"
+  createIntermediateGroups: true
+
+settings:
+  base:
+    SWIFT_VERSION: "5.9"
+    MACOSX_DEPLOYMENT_TARGET: "12.0"
+    CODE_SIGN_STYLE: Automatic
+    DEVELOPMENT_TEAM: ""
+    ENABLE_HARDENED_RUNTIME: NO
+
+targets:
+  QuickLookDemo:
+    type: application
+    platform: macOS
+    sources:
+      - QuickLookDemo
+    settings:
+      base:
+        INFOPLIST_FILE: QuickLookDemo/Info.plist
+        PRODUCT_BUNDLE_IDENTIFIER: com.example.quicklookdemo
+        PRODUCT_NAME: QuickLookDemo
+        COMBINE_HIDPI_IMAGES: YES
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        LD_RUNPATH_SEARCH_PATHS:
+          - "@executable_path/../Frameworks"
+    dependencies:
+      - target: QuickLookExtension
+        embed: true
+        codeSign: true
+        copyPhase:
+          destination: plugins
+  QuickLookExtension:
+    type: app-extension
+    platform: macOS
+    sources:
+      - QuickLookExtension
+    settings:
+      base:
+        INFOPLIST_FILE: QuickLookExtension/Info.plist
+        PRODUCT_BUNDLE_IDENTIFIER: com.example.quicklookdemo.quicklookextension
+        CODE_SIGN_ENTITLEMENTS: QuickLookExtension/QuickLookExtension.entitlements
+        PRODUCT_NAME: QuickLookExtension
+        LD_RUNPATH_SEARCH_PATHS:
+          - "@executable_path/../Frameworks"
+          - "@executable_path/../../../../Frameworks"
+        SKIP_INSTALL: YES
+
+schemes:
+  QuickLookDemo:
+    build:
+      targets:
+        QuickLookDemo: all
+        QuickLookExtension: all
+    run:
+      config: Debug
+    archive:
+      config: Release
